@@ -1,0 +1,112 @@
+import { useEffect, useState } from 'react'
+
+const sections = [
+  { key: '1', id: 'about', label: 'About' },
+  { key: '2', id: 'experience', label: 'Experience' },
+  { key: '3', id: 'education', label: 'Education' },
+  { key: '4', id: 'projects', label: 'Projects' },
+  { key: '5', id: 'contact', label: 'Contact' },
+]
+
+const year = new Date().getFullYear()
+
+type Position = { line: number; total: number; percent: number; active: string | null }
+
+// A section counts as current once its top passes this point in the window.
+const ACTIVE_LINE = 0.35
+
+function readPosition(): Position {
+  const root = document.documentElement
+  const lineHeight = Number.parseFloat(getComputedStyle(root).lineHeight) || 27
+  const scrollable = root.scrollHeight - window.innerHeight
+  const atBottom = window.scrollY >= scrollable - 2
+
+  // The last section whose top has scrolled past the active line. At the very bottom
+  // the last section wins, since a short final section may never reach that line.
+  let active: string | null = null
+  for (const section of sections) {
+    const top = document.getElementById(section.id)?.getBoundingClientRect().top
+    if (top !== undefined && top <= window.innerHeight * ACTIVE_LINE) active = section.id
+  }
+  if (atBottom && scrollable > 0) active = sections[sections.length - 1].id
+
+  return {
+    active,
+    line: Math.floor(window.scrollY / lineHeight) + 1,
+    total: Math.max(1, Math.ceil(root.scrollHeight / lineHeight)),
+    percent: scrollable > 0 ? Math.round((window.scrollY / scrollable) * 100) : 100,
+  }
+}
+
+function useScrollPosition() {
+  const [position, setPosition] = useState<Position>({ line: 1, total: 1, percent: 0, active: null })
+
+  useEffect(() => {
+    let frame = 0
+    const update = () => {
+      cancelAnimationFrame(frame)
+      frame = requestAnimationFrame(() => setPosition(readPosition()))
+    }
+    update()
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener('scroll', update)
+      window.removeEventListener('resize', update)
+    }
+  }, [])
+
+  return position
+}
+
+// Pressing 1–5 jumps to a section, like a function-key menu.
+function useSectionShortcuts() {
+  useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
+      const target = event.target as HTMLElement | null
+      if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
+      const section = sections.find((s) => s.key === event.key)
+      if (!section) return
+      // Smoothness comes from scroll-behavior in CSS, which respects reduced-motion.
+      document.getElementById(section.id)?.scrollIntoView()
+      history.replaceState(null, '', `#${section.id}`)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [])
+}
+
+export function StatusBar({ owner }: Readonly<{ owner: string }>) {
+  const { line, total, percent, active } = useScrollPosition()
+  useSectionShortcuts()
+
+  return (
+    <footer className="status-bar">
+      <nav className="status-nav" aria-label="Sections">
+        {sections.map((section) => (
+          <a
+            key={section.id}
+            href={`#${section.id}`}
+            aria-keyshortcuts={section.key}
+            aria-current={section.id === active ? 'location' : undefined}
+          >
+            <kbd>{section.key}</kbd> {section.label}
+          </a>
+        ))}
+      </nav>
+      <div className="status-info">
+        <span aria-hidden="true">
+          Ln {line}/{total} {String(percent).padStart(3, ' ')}%
+        </span>
+        <span className="status-divider" aria-hidden="true">
+          │
+        </span>
+        <span>
+          © {year} {owner}
+        </span>
+      </div>
+    </footer>
+  )
+}

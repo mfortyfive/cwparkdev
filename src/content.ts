@@ -34,6 +34,16 @@ export const experience = [
   },
 ]
 
+// `details` is optional: honors, focus area, thesis or notable coursework.
+export const education: { school: string; degree: string; period: string; details?: string }[] = [
+  {
+    school: 'University Name',
+    degree: 'B.S. Computer Science',
+    period: '2016 — 2020',
+    details: 'Optional line for honors, focus area or notable coursework.',
+  },
+]
+
 export const projects = [
   {
     name: 'Project One',
@@ -48,3 +58,9 @@ export const projects = [
     href: 'https://github.com/your-username/project-two',
   },
 ]
+
+export type Profile = typeof profile
+export type Link = (typeof links)[number]
+export type Job = (typeof experience)[number]
+export type School = (typeof education)[number]
+export type Project = (typeof projects)[number]

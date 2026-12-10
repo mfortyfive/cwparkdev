@@ -1,7 +1,8 @@
 .page {
   max-width: 46rem;
   margin: 0 auto;
-  padding: 6rem 1.5rem 3rem;
+  /* Bottom padding keeps the last lines clear of the fixed status bar. */
+  padding: 6rem 1.5rem 5rem;
 }
 
 /* Header */
@@ -83,6 +84,7 @@
 /* Sections */
 
 main section {
+  scroll-margin-top: 1.5rem;
   padding-top: 2.5rem;
   margin-top: 2.5rem;
   border-top: 1px dashed var(--border);
@@ -167,10 +169,74 @@ main h2::before {
   color: var(--amber);
 }
 
-/* Footer */
+/* Status bar: fixed to the bottom of the window, in reverse video like a DOS editor. */
 
-footer {
-  margin-top: 5rem;
+.status-bar {
+  position: fixed;
+  inset: auto 0 0;
+  z-index: 5;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.15rem 1rem;
   font-size: 0.85rem;
-  color: var(--muted);
+  line-height: 1.6;
+  white-space: nowrap;
+  background: var(--amber);
+  color: var(--bg);
+  text-shadow: none;
+  box-shadow: 0 0 12px rgba(255, 160, 0, 0.45);
+}
+
+.status-nav {
+  display: flex;
+  gap: 0.5rem;
+  margin-left: -0.4rem;
+  overflow: hidden;
+}
+
+.status-bar a {
+  color: inherit;
+  padding: 0 0.4rem;
+}
+
+/* Hover and the section you're reading both show in reverse video. */
+.status-bar a:hover,
+.status-bar a[aria-current='location'] {
+  text-shadow: none;
+  text-decoration: none;
+  background: var(--bg);
+  color: var(--amber);
+}
+
+.status-bar a:focus-visible {
+  outline: 1px dashed var(--bg);
+  outline-offset: 1px;
+}
+
+.status-bar kbd {
+  font: inherit;
+  font-weight: 700;
+}
+
+.status-info {
+  display: flex;
+  gap: 0.75rem;
+  white-space: pre;
+}
+
+.status-divider {
+  opacity: 0.6;
+}
+
+/* Phones: no status bar, so the page doesn't need room for it either. */
+@media (max-width: 640px) {
+  .status-bar {
+    display: none;
+  }
+
+  .page {
+    padding-bottom: 3rem;
+  }
 }
