@@ -1,121 +1,96 @@
-import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
+import { about, experience, links, profile, projects } from './content'
 import './App.css'
 
+function isExternal(href: string) {
+  return href.startsWith('http')
+}
+
+const year = new Date().getFullYear()
+
 function App() {
-  const [count, setCount] = useState(0)
-
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
+    <div className="page">
+      <header className="hero">
+        <p className="eyebrow">
+          {profile.role} · {profile.location}
+        </p>
+        <h1>{profile.name}</h1>
+        <p className="intro">{profile.intro}</p>
+        <nav className="links" aria-label="Profiles">
+          {links.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              {...(isExternal(link.href) && { target: '_blank', rel: 'noreferrer' })}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a href={`mailto:${profile.email}`}>Email</a>
+        </nav>
+      </header>
+
+      <main>
+        <section aria-labelledby="about-heading">
+          <h2 id="about-heading">About</h2>
+          <div className="prose">
+            {about.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+
+        <section aria-labelledby="experience-heading">
+          <h2 id="experience-heading">Experience</h2>
+          <ol className="list">
+            {experience.map((job) => (
+              <li key={`${job.company}-${job.period}`} className="item">
+                <div className="item-head">
+                  <h3>
+                    {job.role} <span className="muted">· {job.company}</span>
+                  </h3>
+                  <span className="period">{job.period}</span>
+                </div>
+                <p>{job.summary}</p>
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Projects</h2>
+          <ul className="list">
+            {projects.map((project) => (
+              <li key={project.name} className="item">
+                <h3>
+                  <a href={project.href} target="_blank" rel="noreferrer">
+                    {project.name} <span aria-hidden="true">↗</span>
+                  </a>
+                </h3>
+                <p>{project.description}</p>
+                <ul className="tags" aria-label="Technologies">
+                  {project.tech.map((tech) => (
+                    <li key={tech}>{tech}</li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section aria-labelledby="contact-heading">
+          <h2 id="contact-heading">Contact</h2>
           <p>
-            Edit <code>src/App.tsx</code> and save to test <code>HMR</code>
+            The best way to reach me is by email at{' '}
+            <a href={`mailto:${profile.email}`}>{profile.email}</a>.
           </p>
-        </div>
-        <button
-          type="button"
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+        </section>
+      </main>
 
-      <div className="ticks"></div>
-
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
-        </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
+      <footer>
+        © {year} {profile.name}
+      </footer>
+    </div>
   )
 }
 
