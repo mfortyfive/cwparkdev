@@ -1,4 +1,5 @@
 import type { Link, Profile } from '../content'
+import { Logo } from './Logo'
 
 type HeroProps = Readonly<{
   profile: Profile
@@ -25,9 +26,11 @@ export function Hero({ profile, links }: HeroProps) {
           <a
             key={link.label}
             href={link.href}
+            aria-label={link.label}
+            title={link.label}
             {...(isExternal(link.href) && { target: '_blank', rel: 'noreferrer' })}
           >
-            {link.label}
+            <Logo className="link-icon" icon={link.icon} devicon={link.devicon} />
           </a>
         ))}
       </nav>

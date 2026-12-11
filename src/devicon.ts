@@ -2,6 +2,7 @@
 // Each file is imported as text at build time and reduced to its viewBox and path data,
 // so it renders the same way as a Simple Icons logo (one amber color, no brand colors).
 import csharpSvg from 'devicon/icons/csharp/csharp-plain.svg?raw'
+import linkedinSvg from 'devicon/icons/linkedin/linkedin-plain.svg?raw'
 
 export type Devicon = { viewBox: string; paths: string[] }
 
@@ -12,3 +13,4 @@ function parse(svg: string): Devicon {
 }
 
 export const deviconCsharp = parse(csharpSvg)
+export const deviconLinkedin = parse(linkedinSvg)

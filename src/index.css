@@ -71,6 +71,7 @@
   --glow: none;
   --glow-strong: none;
   --logo-glow: none;
+  --logo-glow-hover: none;
   --mark-glow: none;
   --bar-glow: 0 -1px 0 var(--border);
   color-scheme: light;
@@ -86,6 +87,7 @@
   --glow: 0 0 4px rgb(var(--glow-rgb) / 0.4);
   --glow-strong: 0 0 2px rgb(var(--glow-bright-rgb) / 0.7), 0 0 14px rgb(var(--glow-rgb) / 0.5);
   --logo-glow: drop-shadow(0 0 4px rgb(var(--glow-rgb) / 0.45));
+  --logo-glow-hover: drop-shadow(0 0 6px rgb(var(--glow-rgb) / 0.8));
   --mark-glow: 0 0 6px rgb(var(--glow-rgb) / 0.45);
   --bar-glow: 0 0 12px rgb(var(--glow-rgb) / 0.45);
 
@@ -175,8 +177,46 @@ body::after {
   }
 }
 
+/*
+ * Power-on: on each page load the content fades in with a few stutters, like a CRT
+ * warming up. Only #root animates, so the screen background and scanlines (on body)
+ * are there from the start. Opacity-only keeps it on the GPU.
+ */
+#root {
+  animation: power-on 1.65s linear backwards;
+}
+
+@keyframes power-on {
+  0% {
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.4;
+  }
+  20% {
+    opacity: 0.3;
+  }
+  40% {
+    opacity: 0.75;
+  }
+  45% {
+    opacity: 0.65;
+  }
+  70% {
+    opacity: 1;
+  }
+  74% {
+    opacity: 0.92;
+  }
+  80%,
+  100% {
+    opacity: 1;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
-  body::after {
+  body::after,
+  #root {
     animation: none;
   }
 }

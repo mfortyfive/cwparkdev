@@ -1,7 +1,15 @@
 // All of the site's text lives here.
 
-import { siCss, siHtml5, siJavascript, siPython, siTypescript, type SimpleIcon } from 'simple-icons'
-import { deviconCsharp, type Devicon } from './devicon'
+import {
+  siCss,
+  siGithub,
+  siHtml5,
+  siJavascript,
+  siPython,
+  siTypescript,
+  type SimpleIcon,
+} from 'simple-icons'
+import { deviconCsharp, deviconLinkedin, type Devicon } from './devicon'
 
 export const profile = {
   name: 'Chan Park',
@@ -14,9 +22,10 @@ export const profile = {
 // LinkedIn doubles as the contact route, so no email address is published on the site.
 export const linkedin = 'https://www.linkedin.com/in/parkcw'
 
-export const links = [
-  { label: 'GitHub', href: 'https://github.com/mfortyfive' },
-  { label: 'LinkedIn', href: linkedin },
+// Profile links, shown as icons in the header. `label` is the accessible name and tooltip.
+export const links: { label: string; href: string; icon?: SimpleIcon; devicon?: Devicon }[] = [
+  { label: 'GitHub', href: 'https://github.com/mfortyfive', icon: siGithub },
+  { label: 'LinkedIn', href: linkedin, devicon: deviconLinkedin },
 ]
 
 export const about = [

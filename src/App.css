@@ -62,24 +62,34 @@
 .intro {
   font-size: 1.05rem;
   color: var(--phosphor);
-  max-width: 38rem;
   margin-bottom: 1.5rem;
 }
 
 .links {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  gap: 0.5rem 1.1rem;
 }
 
-.links a::before {
-  content: '[';
-  color: var(--phosphor-faint);
+/* Profile links are icon-only; they brighten and glow harder on hover. */
+.links a {
+  display: inline-flex;
+  color: var(--phosphor);
 }
 
-.links a::after {
-  content: ']';
-  color: var(--phosphor-faint);
+.links a:hover {
+  color: var(--phosphor-bright);
+}
+
+.link-icon {
+  width: 1.6rem;
+  height: 1.6rem;
+  fill: currentColor;
+  filter: var(--logo-glow);
+}
+
+.links a:hover .link-icon {
+  filter: var(--logo-glow-hover);
 }
 
 /* Sections */
