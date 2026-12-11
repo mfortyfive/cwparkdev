@@ -5,6 +5,18 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>cwpark.dev</title>
+    <script>
+      // Apply the saved color theme before the first paint, so there's no flash of amber.
+      // Ids must match src/theme.ts.
+      try {
+        var theme = localStorage.getItem('theme')
+        if (['amber', 'green', 'gray', 'light'].includes(theme)) {
+          document.documentElement.dataset.theme = theme
+        }
+      } catch {
+        // Storage can be blocked; the page just starts in the default amber theme.
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>

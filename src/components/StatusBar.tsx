@@ -1,4 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
+import { useTheme } from '../theme'
+import { ThemeDialog } from './ThemeDialog'
 
 const sections = [
   { key: '1', id: 'about', label: 'About' },
@@ -62,13 +64,19 @@ function useScrollPosition() {
   return position
 }
 
-// Pressing 1–7 jumps to a section, like a function-key menu.
-function useSectionShortcuts() {
+// Pressing 1–7 jumps to a section, like a function-key menu; T opens the theme dialog.
+// All of these are ignored while a dialog is open.
+function useShortcuts(onTheme: () => void) {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return
       const target = event.target as HTMLElement | null
       if (target?.closest('input, textarea, select, [contenteditable="true"]')) return
+      if (document.querySelector('dialog[open]')) return
+      if (event.key === 't' || event.key === 'T') {
+        onTheme()
+        return
+      }
       const section = sections.find((s) => s.key === event.key)
       if (!section) return
       // Smoothness comes from scroll-behavior in CSS, which respects reduced-motion.
@@ -77,38 +85,59 @@ function useSectionShortcuts() {
     }
     window.addEventListener('keydown', onKeyDown)
     return () => window.removeEventListener('keydown', onKeyDown)
-  }, [])
+  }, [onTheme])
 }
 
 export function StatusBar({ owner }: Readonly<{ owner: string }>) {
   const { line, total, percent, active } = useScrollPosition()
-  useSectionShortcuts()
+  const { theme, label: themeLabel, chooseTheme } = useTheme()
+  const [themeOpen, setThemeOpen] = useState(false)
+  const openTheme = useCallback(() => setThemeOpen(true), [])
+  const closeTheme = useCallback(() => setThemeOpen(false), [])
+  useShortcuts(openTheme)
 
   return (
-    <footer className="status-bar">
-      <nav className="status-nav" aria-label="Sections">
-        {sections.map((section) => (
-          <a
-            key={section.id}
-            href={`#${section.id}`}
-            aria-keyshortcuts={section.key}
-            aria-current={section.id === active ? 'location' : undefined}
+    <>
+      <footer className="status-bar">
+        <nav className="status-nav" aria-label="Sections">
+          {sections.map((section) => (
+            <a
+              key={section.id}
+              href={`#${section.id}`}
+              aria-keyshortcuts={section.key}
+              aria-current={section.id === active ? 'location' : undefined}
+            >
+              <kbd>{section.key}</kbd> {section.label}
+            </a>
+          ))}
+        </nav>
+        <div className="status-info">
+          <button
+            type="button"
+            className="status-theme"
+            onClick={openTheme}
+            aria-keyshortcuts="t"
+            aria-haspopup="dialog"
+            aria-label={`Theme: ${themeLabel}. Choose a color theme`}
           >
-            <kbd>{section.key}</kbd> {section.label}
-          </a>
-        ))}
-      </nav>
-      <div className="status-info">
-        <span aria-hidden="true">
-          Ln {line}/{total} {String(percent).padStart(3, ' ')}%
-        </span>
-        <span className="status-divider" aria-hidden="true">
-          │
-        </span>
-        <span>
-          © {year} {owner}
-        </span>
-      </div>
-    </footer>
+            <kbd>T</kbd> Theme
+          </button>
+          <span className="status-divider" aria-hidden="true">
+            │
+          </span>
+          <span aria-hidden="true">
+            Ln {line}/{total} {String(percent).padStart(3, ' ')}%
+          </span>
+          <span className="status-divider" aria-hidden="true">
+            │
+          </span>
+          <span>
+            © {year} {owner}
+          </span>
+        </div>
+      </footer>
+      {/* Outside the footer, so it still renders when the footer is hidden on phones. */}
+      <ThemeDialog open={themeOpen} current={theme} onChoose={chooseTheme} onClose={closeTheme} />
+    </>
   )
 }

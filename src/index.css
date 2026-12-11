@@ -1,29 +1,98 @@
 @import '@fontsource/vt323';
 
-/* Amber CRT theme. The phosphor color is --amber; everything else derives from it. */
-:root {
-  --amber: #ffb000;
-  --amber-bright: #ffd27a;
-  --amber-dim: #c98a12;
-  --amber-faint: #7a5408;
-  --bg: #120a02;
-  --border: #3a2606;
-
-  --text: var(--amber-dim);
-  --text-h: var(--amber-bright);
+/*
+ * CRT themes. Each theme sets a phosphor color in four strengths, the screen colors and
+ * the glow color (as bare RGB channels, so alpha can vary per use). Everything else is
+ * derived below. The theme is chosen by data-theme on <html> (see src/theme.ts);
+ * amber is the default. Each block also matches any element with data-theme, so the
+ * theme dialog's swatches can preview every theme at once.
+ */
+:root,
+[data-theme='amber'] {
+  --phosphor: #ffb000;
+  --phosphor-bright: #ffd27a;
+  --phosphor-dim: #c98a12;
+  --phosphor-faint: #7a5408;
   --muted: #a8761a;
-  --accent: var(--amber);
-  --accent-soft: rgba(255, 176, 0, 0.1);
+  --bg: #120a02;
+  --bg-center: #1e1104;
+  --border: #3a2606;
+  --glow-rgb: 255 176 0;
+  --glow-bright-rgb: 255 210 122;
+  --scanline-alpha: 0.22;
+  --vignette-alpha: 0.55;
+  color-scheme: dark;
+}
+
+:root[data-theme='green'],
+[data-theme='green'] {
+  --phosphor: #33ff66;
+  --phosphor-bright: #c2ffd2;
+  --phosphor-dim: #27c24f;
+  --phosphor-faint: #146b2c;
+  --muted: #1fa040;
+  --bg: #020a04;
+  --bg-center: #06190b;
+  --border: #0e3518;
+  --glow-rgb: 51 255 102;
+  --glow-bright-rgb: 194 255 210;
+}
+
+/* White phosphor: light gray text on black. */
+:root[data-theme='gray'],
+[data-theme='gray'] {
+  --phosphor: #e0e0e0;
+  --phosphor-bright: #ffffff;
+  --phosphor-dim: #b4b4b4;
+  --phosphor-faint: #5a5a5a;
+  --muted: #8c8c8c;
+  --bg: #0c0c0d;
+  --bg-center: #1a1a1c;
+  --border: #2d2d30;
+  --glow-rgb: 225 225 235;
+  --glow-bright-rgb: 255 255 255;
+}
+
+/* Gray text on white, like a printout: no glow, and barely-there scanlines and vignette. */
+:root[data-theme='light'],
+[data-theme='light'] {
+  --phosphor: #3d3d3d;
+  --phosphor-bright: #111111;
+  --phosphor-dim: #555555;
+  --phosphor-faint: #b5b5b5;
+  --muted: #767676;
+  --bg: #fafafa;
+  --bg-center: #ffffff;
+  --border: #dedede;
+  --glow-rgb: 60 60 60;
+  --glow-bright-rgb: 60 60 60;
+  --scanline-alpha: 0.035;
+  --vignette-alpha: 0.06;
+  --glow: none;
+  --glow-strong: none;
+  --logo-glow: none;
+  --mark-glow: none;
+  --bar-glow: 0 -1px 0 var(--border);
+  color-scheme: light;
+}
+
+:root {
+  --text: var(--phosphor-dim);
+  --text-h: var(--phosphor-bright);
+  --accent: var(--phosphor);
+  --accent-soft: rgb(var(--glow-rgb) / 0.1);
 
   /* One blur per glyph for body text keeps painting cheap; headings get a stronger glow. */
-  --glow: 0 0 4px rgba(255, 176, 0, 0.4);
-  --glow-strong: 0 0 2px rgba(255, 210, 122, 0.7), 0 0 14px rgba(255, 160, 0, 0.5);
+  --glow: 0 0 4px rgb(var(--glow-rgb) / 0.4);
+  --glow-strong: 0 0 2px rgb(var(--glow-bright-rgb) / 0.7), 0 0 14px rgb(var(--glow-rgb) / 0.5);
+  --logo-glow: drop-shadow(0 0 4px rgb(var(--glow-rgb) / 0.45));
+  --mark-glow: 0 0 6px rgb(var(--glow-rgb) / 0.45);
+  --bar-glow: 0 0 12px rgb(var(--glow-rgb) / 0.45);
 
   --display: 'VT323', ui-monospace, monospace;
   --mono: ui-monospace, 'Cascadia Code', Consolas, monospace;
 
   font: 16px/1.7 var(--mono);
-  color-scheme: dark;
   color: var(--text);
   background: var(--bg);
   text-shadow: var(--glow);
@@ -71,7 +140,7 @@ body::after {
 /* Behind the content: brighter center, like the phosphor under the electron beam. */
 body::before {
   z-index: -1;
-  background: radial-gradient(ellipse at center, #1e1104 0%, var(--bg) 70%);
+  background: radial-gradient(ellipse at center, var(--bg-center) 0%, var(--bg) 70%);
 }
 
 /* In front of the content: scanlines plus darkened edges, flickering slightly. */
@@ -82,10 +151,10 @@ body::after {
       to bottom,
       rgba(0, 0, 0, 0) 0,
       rgba(0, 0, 0, 0) 2px,
-      rgba(0, 0, 0, 0.22) 3px,
+      rgb(0 0 0 / var(--scanline-alpha)) 3px,
       rgba(0, 0, 0, 0) 4px
     ),
-    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+    radial-gradient(ellipse at center, transparent 55%, rgb(0 0 0 / var(--vignette-alpha)) 100%);
   will-change: opacity;
   animation: flicker 6s infinite steps(1);
 }
@@ -113,7 +182,7 @@ body::after {
 }
 
 ::selection {
-  background: var(--amber);
+  background: var(--phosphor);
   color: var(--bg);
   text-shadow: none;
 }
@@ -139,12 +208,12 @@ a {
 }
 
 a:hover {
-  color: var(--amber-bright);
+  color: var(--phosphor-bright);
   text-decoration: underline;
   text-shadow: var(--glow-strong);
 }
 
 a:focus-visible {
-  outline: 1px dashed var(--amber);
+  outline: 1px dashed var(--phosphor);
   outline-offset: 3px;
 }
