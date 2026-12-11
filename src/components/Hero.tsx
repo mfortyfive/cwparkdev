@@ -13,7 +13,7 @@ export function Hero({ profile, links }: HeroProps) {
   return (
     <header className="hero">
       <p className="eyebrow">
-        {profile.role} · {profile.location}
+        {profile.role} {'//'} {profile.location}
       </p>
       <h1>
         {profile.name}
@@ -30,7 +30,6 @@ export function Hero({ profile, links }: HeroProps) {
             {link.label}
           </a>
         ))}
-        <a href={`mailto:${profile.email}`}>Email</a>
       </nav>
     </header>
   )

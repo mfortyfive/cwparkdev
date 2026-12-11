@@ -1,5 +1,5 @@
 .page {
-  max-width: 46rem;
+  max-width: 57.5rem;
   margin: 0 auto;
   /* Bottom padding keeps the last lines clear of the fixed status bar. */
   padding: 6rem 1.5rem 5rem;
@@ -34,12 +34,13 @@
   text-shadow: var(--glow-strong);
 }
 
+/* Underscore-style terminal cursor, sitting just below the text baseline. */
 .cursor {
   display: inline-block;
   width: 0.5em;
-  height: 0.85em;
+  height: 0.1em;
   margin-left: 0.15em;
-  vertical-align: -0.05em;
+  vertical-align: -0.08em;
   background: var(--amber);
   box-shadow: var(--glow-strong);
   will-change: opacity;
@@ -167,6 +168,96 @@ main h2::before {
   border: 1px solid var(--amber-faint);
   background: var(--accent-soft);
   color: var(--amber);
+  /* Tags aren't clickable, so keep the plain arrow rather than a text or hand cursor. */
+  cursor: default;
+}
+
+/* Hover lights the tag up in reverse video, like the status bar. */
+.tags li:hover {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--bg);
+  text-shadow: none;
+  box-shadow: var(--glow-strong);
+}
+
+/* Skills: a row of language tiles, then everything else as tags. */
+
+.skill-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+  gap: 0.6rem;
+}
+
+/* The tag list under the language tiles gets a little more room than under a job title. */
+.skill-grid + .tags {
+  margin-top: 1.25rem;
+}
+
+.skill {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem 0.5rem 0.75rem;
+  border: 1px solid var(--border);
+  background: var(--accent-soft);
+  color: var(--amber);
+  font-size: 0.75rem;
+  text-align: center;
+  cursor: default;
+}
+
+.skill-logo {
+  width: 2rem;
+  height: 2rem;
+  fill: currentColor;
+  filter: drop-shadow(0 0 4px rgba(255, 176, 0, 0.45));
+}
+
+/*
+ * Stand-in for brands without a logo: letters cut out of a solid box, matching
+ * Devicon's Adobe logos. The box is the text color and the letters the background,
+ * so both swap on hover.
+ */
+.skill-mark {
+  display: grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 4px;
+  background: currentColor;
+  font-family: var(--mono);
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  text-shadow: none;
+  box-shadow: 0 0 6px rgba(255, 176, 0, 0.45);
+}
+
+.skill-mark-text {
+  color: var(--bg);
+}
+
+.skill:hover .skill-mark-text {
+  color: var(--amber);
+}
+
+.skill:hover {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--bg);
+  text-shadow: none;
+  box-shadow: var(--glow-strong);
+}
+
+.skill:hover .skill-logo,
+.skill:hover .skill-mark {
+  filter: none;
+  box-shadow: none;
 }
 
 /* Status bar: fixed to the bottom of the window, in reverse video like a DOS editor. */
@@ -232,11 +323,26 @@ main h2::before {
 
 /* Phones: no status bar, so the page doesn't need room for it either. */
 @media (max-width: 640px) {
+
   .status-bar {
     display: none;
   }
 
   .page {
     padding-bottom: 3rem;
+  }
+
+  /* Role, company and dates each get their own line. */
+  .item-head {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .item-head .muted {
+    display: block;
+  }
+
+  .item-head .sep {
+    display: none;
   }
 }

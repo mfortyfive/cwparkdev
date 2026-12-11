@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 
 const sections = [
   { key: '1', id: 'about', label: 'About' },
-  { key: '2', id: 'experience', label: 'Experience' },
-  { key: '3', id: 'education', label: 'Education' },
-  { key: '4', id: 'projects', label: 'Projects' },
-  { key: '5', id: 'contact', label: 'Contact' },
+  { key: '2', id: 'skills', label: 'Skills' },
+  { key: '3', id: 'experience', label: 'Experience' },
+  { key: '4', id: 'education', label: 'Education' },
+  { key: '5', id: 'certifications', label: 'Certifications' },
+  { key: '6', id: 'projects', label: 'Projects' },
+  { key: '7', id: 'contact', label: 'Contact' },
 ]
 
 const year = new Date().getFullYear()
@@ -60,7 +62,7 @@ function useScrollPosition() {
   return position
 }
 
-// Pressing 1–5 jumps to a section, like a function-key menu.
+// Pressing 1–7 jumps to a section, like a function-key menu.
 function useSectionShortcuts() {
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {

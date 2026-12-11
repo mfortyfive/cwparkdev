@@ -1,5 +1,6 @@
 import type { Project } from '../content'
 import { Section } from './Section'
+import { Tags } from './Tags'
 
 type ProjectsProps = Readonly<{
   projects: Project[]
@@ -17,11 +18,7 @@ export function Projects({ projects }: ProjectsProps) {
               </a>
             </h3>
             <p>{project.description}</p>
-            <ul className="tags" aria-label="Technologies">
-              {project.tech.map((tech) => (
-                <li key={tech}>{tech}</li>
-              ))}
-            </ul>
+            <Tags label="Technologies" items={project.tech} />
           </li>
         ))}
       </ul>
