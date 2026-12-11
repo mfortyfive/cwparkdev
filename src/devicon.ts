@@ -3,8 +3,7 @@
 // so it renders the same way as a Simple Icons logo (one amber color, no brand colors).
 import csharpSvg from 'devicon/icons/csharp/csharp-plain.svg?raw'
 import linkedinSvg from 'devicon/icons/linkedin/linkedin-plain.svg?raw'
-
-export type Devicon = { viewBox: string; paths: string[] }
+import type { Devicon } from './types'
 
 function parse(svg: string): Devicon {
   const viewBox = /viewBox="([^"]+)"/.exec(svg)?.[1] ?? '0 0 128 128'

@@ -1,4 +1,4 @@
-import type { School } from '../content'
+import type { School } from '../types'
 import { Section } from './Section'
 
 type EducationProps = Readonly<{

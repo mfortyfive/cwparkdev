@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { themes, type ThemeId } from '../theme'
+import { themes } from '../theme'
+import type { ThemeId } from '../types'
 
 type ThemeDialogProps = Readonly<{
   open: boolean

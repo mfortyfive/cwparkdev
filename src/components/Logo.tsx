@@ -1,5 +1,5 @@
 import type { SimpleIcon } from 'simple-icons'
-import type { Devicon } from '../devicon'
+import type { Devicon } from '../types'
 
 type LogoProps = Readonly<{
   className: string

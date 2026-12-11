@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react'
 import { useTheme } from '../theme'
+import type { ScrollPosition } from '../types'
 import { ThemeDialog } from './ThemeDialog'
 
 const sections = [
@@ -14,12 +15,10 @@ const sections = [
 
 const year = new Date().getFullYear()
 
-type Position = { line: number; total: number; percent: number; active: string | null }
-
 // A section counts as current once its top passes this point in the window.
 const ACTIVE_LINE = 0.35
 
-function readPosition(): Position {
+function readPosition(): ScrollPosition {
   const root = document.documentElement
   const lineHeight = Number.parseFloat(getComputedStyle(root).lineHeight) || 27
   const scrollable = root.scrollHeight - window.innerHeight
@@ -43,7 +42,7 @@ function readPosition(): Position {
 }
 
 function useScrollPosition() {
-  const [position, setPosition] = useState<Position>({ line: 1, total: 1, percent: 0, active: null })
+  const [position, setPosition] = useState<ScrollPosition>({ line: 1, total: 1, percent: 0, active: null })
 
   useEffect(() => {
     let frame = 0

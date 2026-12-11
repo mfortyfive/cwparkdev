@@ -1,16 +1,15 @@
 import { useCallback, useState } from 'react'
+import type { Theme, ThemeId } from './types'
 
 // Color themes, in the order the theme dialog lists them. The colors themselves are
 // in index.css under :root[data-theme='…']. index.html applies the saved theme before the
 // page first paints; keep its list of ids in step with this one.
-export const themes = [
+export const themes: readonly Theme[] = [
   { id: 'amber', label: 'Amber' },
   { id: 'green', label: 'Green' },
   { id: 'gray', label: 'Gray' },
   { id: 'light', label: 'Light' },
-] as const
-
-export type ThemeId = (typeof themes)[number]['id']
+]
 
 const STORAGE_KEY = 'theme'
 

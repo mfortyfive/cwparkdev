@@ -1,4 +1,4 @@
-import type { Job } from '../content'
+import type { Job } from '../types'
 import { Section } from './Section'
 import { Tags } from './Tags'
 

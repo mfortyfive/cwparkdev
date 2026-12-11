@@ -1,4 +1,4 @@
-import type { Link, Profile } from '../content'
+import type { Link, Profile } from '../types'
 import { Logo } from './Logo'
 
 type HeroProps = Readonly<{

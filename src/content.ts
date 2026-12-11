@@ -7,11 +7,11 @@ import {
   siJavascript,
   siPython,
   siTypescript,
-  type SimpleIcon,
 } from 'simple-icons'
-import { deviconCsharp, deviconLinkedin, type Devicon } from './devicon'
+import { deviconCsharp, deviconLinkedin } from './devicon'
+import type { Certification, Job, Language, Link, Profile, Project, School } from './types'
 
-export const profile = {
+export const profile: Profile = {
   name: 'Chan Park',
   role: 'Full-Stack Developer',
   location: 'La Crescenta, California',
@@ -23,7 +23,7 @@ export const profile = {
 export const linkedin = 'https://www.linkedin.com/in/parkcw'
 
 // Profile links, shown as icons in the header. `label` is the accessible name and tooltip.
-export const links: { label: string; href: string; icon?: SimpleIcon; devicon?: Devicon }[] = [
+export const links: Link[] = [
   { label: 'GitHub', href: 'https://github.com/mfortyfive', icon: siGithub },
   { label: 'LinkedIn', href: linkedin, devicon: deviconLinkedin },
 ]
@@ -33,12 +33,7 @@ export const about = [
   'I came to software by way of graphic design and IT, spending years designing print and brand materials and running the network, devices and systems for a K–8 school. I hold a B.S. in Chemistry and an M.S. in Software Engineering, am an AWS Certified Solutions Architect, and speak English and Korean.',
 ]
 
-// Skills section: programming languages as logo tiles. Each shows one of:
-// - `icon`: a logo from Simple Icons (simpleicons.org)
-// - `devicon`: a logo from Devicon (devicon.dev), for brands Simple Icons removed (e.g. Microsoft)
-// - `mark`: a short boxed abbreviation, when no logo exists
-export type Language = { name: string; icon?: SimpleIcon; devicon?: Devicon; mark?: string }
-
+// Skills section: programming languages as logo tiles (see Language in types.ts).
 export const languages: Language[] = [
   { name: 'TypeScript', icon: siTypescript },
   { name: 'JavaScript', icon: siJavascript },
@@ -84,7 +79,7 @@ export const otherSkills = [
   'Lightroom',
 ]
 
-export const experience = [
+export const experience: Job[] = [
   {
     company: 'eLogic Genesis (powered by CAMP)',
     role: 'Full Stack Developer',
@@ -123,8 +118,7 @@ export const experience = [
   },
 ]
 
-// `details` is optional: honors, focus area, thesis or notable coursework.
-export const education: { school: string; degree: string; period: string; details?: string }[] = [
+export const education: School[] = [
   {
     school: 'Western Governors University',
     degree: 'M.S. Computer Software Engineering',
@@ -137,14 +131,13 @@ export const education: { school: string; degree: string; period: string; detail
   },
 ]
 
-// `issuer` and `year` are optional; leave either out if you'd rather not show it.
-export const certifications: { name: string; issuer?: string; year?: string }[] = [
+export const certifications: Certification[] = [
   { name: 'AWS Certified Solutions Architect', issuer: 'Amazon Web Services', year: '2026' },
   { name: 'Full Stack Web Development', issuer: 'Sabio Enterprises, Inc.', year: '2021' },
   { name: 'CCENT', issuer: 'Cisco', year: '2012' },
 ]
 
-export const projects = [
+export const projects: Project[] = [
   {
     name: 'Project One',
     description: 'What it does and why you built it, in a sentence or two.',
@@ -158,10 +151,3 @@ export const projects = [
     href: 'https://github.com/your-username/project-two',
   },
 ]
-
-export type Profile = typeof profile
-export type Link = (typeof links)[number]
-export type Job = (typeof experience)[number]
-export type School = (typeof education)[number]
-export type Certification = (typeof certifications)[number]
-export type Project = (typeof projects)[number]

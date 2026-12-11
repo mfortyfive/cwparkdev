@@ -1,4 +1,4 @@
-import type { Project } from '../content'
+import type { Project } from '../types'
 import { Section } from './Section'
 import { Tags } from './Tags'
 

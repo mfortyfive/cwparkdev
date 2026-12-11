@@ -1,4 +1,4 @@
-import type { Language } from '../content'
+import type { Language } from '../types'
 import { Logo } from './Logo'
 import { Section } from './Section'
 import { Tags } from './Tags'
