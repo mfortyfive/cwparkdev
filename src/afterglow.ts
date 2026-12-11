@@ -10,6 +10,11 @@ import { useEffect } from 'react'
 
 const MAX_OFFSET = 14 // px
 const MAX_ALPHA = 0.45
+// How quickly the trail catches up with the scroll speed, and how slowly it fades once the
+// scroll slows or stops. Time constants in ms: larger means slower. FADE_MS = 400 keeps a
+// visible trail for about 1.5 s after scrolling stops.
+const RISE_MS = 50
+const FADE_MS = 400
 
 export function useAfterglow() {
   useEffect(() => {
@@ -19,23 +24,29 @@ export function useAfterglow() {
     let lastY = window.scrollY
     let offset = 0
     let frame = 0
+    let lastTime = 0
 
     const clear = () => {
       root.style.removeProperty('--ghost')
       offset = 0
       frame = 0
+      lastTime = 0
     }
 
-    const tick = () => {
+    const tick = (now: number) => {
+      const dt = lastTime ? Math.min(now - lastTime, 100) : 16.7
+      lastTime = now
       const y = window.scrollY
-      const speed = y - lastY // px per frame; positive when scrolling down
+      const speed = ((y - lastY) / dt) * 16.7 // px per 60 Hz frame; positive when scrolling down
       lastY = y
 
-      // Ease toward a trail proportional to speed, so it builds and fades smoothly.
+      // Ease toward a trail proportional to speed: quickly while it grows, slowly while it
+      // shrinks, so the glow lingers after the text has moved on.
       const target = Math.max(-MAX_OFFSET, Math.min(MAX_OFFSET, speed * 0.6))
-      offset += (target - offset) * 0.3
+      const growing = Math.abs(target) > Math.abs(offset) && Math.sign(target) === Math.sign(offset || target)
+      offset += (target - offset) * (1 - Math.exp(-dt / (growing ? RISE_MS : FADE_MS)))
 
-      if (Math.abs(offset) < 0.5 && speed === 0) {
+      if (Math.abs(offset) < 0.3 && speed === 0) {
         clear()
         return
       }
@@ -52,7 +63,10 @@ export function useAfterglow() {
 
     const onScroll = () => {
       if (root.dataset.theme === 'light') return
-      if (!frame) frame = requestAnimationFrame(tick)
+      if (!frame) {
+        lastY = window.scrollY
+        frame = requestAnimationFrame(tick)
+      }
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
