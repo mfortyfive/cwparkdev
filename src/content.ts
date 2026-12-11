@@ -139,15 +139,10 @@ export const certifications: Certification[] = [
 
 export const projects: Project[] = [
   {
-    name: 'Project One',
-    description: 'What it does and why you built it, in a sentence or two.',
-    tech: ['TypeScript', 'React'],
-    href: 'https://github.com/your-username/project-one',
-  },
-  {
-    name: 'Project Two',
-    description: 'What it does and why you built it, in a sentence or two.',
-    tech: ['Go', 'PostgreSQL'],
-    href: 'https://github.com/your-username/project-two',
+    name: 'cwpark.dev',
+    description:
+      'This site: A React SPA styled like a vintage CRT terminal, with selectable phosphor color themes, a status bar with keyboard navigation, and a power-on flicker. Hosted on AWS S3 behind CloudFront.',
+    tech: ['React', 'React', 'TypeScript', 'Vite', 'CSS', 'AWS S3', 'CloudFront', 'PowerShell'],
+    href: 'https://github.com/mfortyfive/cwparkdev',
   },
 ]
