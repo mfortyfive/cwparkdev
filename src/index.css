@@ -68,8 +68,9 @@
   --glow-bright-rgb: 60 60 60;
   --scanline-alpha: 0.035;
   --vignette-alpha: 0.06;
-  --glow: none;
-  --glow-strong: none;
+  /* No glow, but still valid shadows, since the afterglow's --ghost is appended to them. */
+  --glow: 0 0 0 transparent;
+  --glow-strong: 0 0 0 transparent;
   --logo-glow: none;
   --logo-glow-hover: none;
   --mark-glow: none;
@@ -86,6 +87,8 @@
   /* One blur per glyph for body text keeps painting cheap; headings get a stronger glow. */
   --glow: 0 0 4px rgb(var(--glow-rgb) / 0.4);
   --glow-strong: 0 0 2px rgb(var(--glow-bright-rgb) / 0.7), 0 0 14px rgb(var(--glow-rgb) / 0.5);
+  /* Phosphor afterglow trail while scrolling fast; set by src/afterglow.ts, none at rest. */
+  --ghost: 0 0 0 transparent;
   --logo-glow: drop-shadow(0 0 4px rgb(var(--glow-rgb) / 0.45));
   --logo-glow-hover: drop-shadow(0 0 6px rgb(var(--glow-rgb) / 0.8));
   --mark-glow: 0 0 6px rgb(var(--glow-rgb) / 0.45);
@@ -97,7 +100,7 @@
   font: 16px/1.7 var(--mono);
   color: var(--text);
   background: var(--bg);
-  text-shadow: var(--glow);
+  text-shadow: var(--glow), var(--ghost);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -250,7 +253,7 @@ a {
 a:hover {
   color: var(--phosphor-bright);
   text-decoration: underline;
-  text-shadow: var(--glow-strong);
+  text-shadow: var(--glow-strong), var(--ghost);
 }
 
 a:focus-visible {

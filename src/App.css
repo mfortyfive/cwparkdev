@@ -113,7 +113,7 @@
   line-height: 1;
   letter-spacing: 0.01em;
   margin-bottom: 1.5rem;
-  text-shadow: var(--glow-strong);
+  text-shadow: var(--glow-strong), var(--ghost);
 }
 
 /* Underscore-style terminal cursor, sitting just below the text baseline. */
@@ -176,30 +176,64 @@
 
 /* Sections */
 
-main section {
+/* Each section sits in a DOS-style double-line frame with its title set into the top
+   border: ══[ ABOUT ]═══. The heading straddles the frame's top edge, and its ::before and
+   ::after draw the top border on either side of the title, meeting the side borders. */
+main section.frame {
   /* Clears the compact bar at the top when jumping to a section. */
   scroll-margin-top: 5rem;
-  padding-top: 2.5rem;
-  margin-top: 2.5rem;
-  border-top: 1px dashed var(--border);
+  --frame: 4px double var(--phosphor-dim);
+  --frame-pad: 1.5rem;
+  /* Own formatting context, so the heading's negative top margin pulls it above the frame
+     instead of collapsing through and moving the whole section. */
+  display: flow-root;
+  margin-top: 3.5rem;
+  padding: 0 var(--frame-pad) var(--frame-pad);
+  border: var(--frame);
+  border-top: none;
 }
 
-main section:first-child {
-  margin-top: 0;
+main section.frame:first-child {
+  margin-top: 1rem;
 }
 
-main h2 {
+main h2.frame-title {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  /* Half the line height above the section, so the border lines sit on its top edge. */
+  margin: -0.9rem calc(-1 * var(--frame-pad) - 4px) 1.25rem;
   font-family: var(--display);
   font-size: 1.75rem;
   font-weight: 400;
+  line-height: 1.8rem;
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--phosphor);
-  margin-bottom: 1.25rem;
 }
 
-main h2::before {
-  content: '## ';
+main h2.frame-title::before,
+main h2.frame-title::after {
+  content: '';
+  margin-top: 0.9rem;
+  border-top: var(--frame);
+}
+
+main h2.frame-title::before {
+  flex: 0 0 1.25rem;
+}
+
+main h2.frame-title::after {
+  flex: 1;
+}
+
+main h2.frame-title span::before {
+  content: '[ ';
+  color: var(--phosphor-faint);
+}
+
+main h2.frame-title span::after {
+  content: ' ]';
   color: var(--phosphor-faint);
 }
 
@@ -209,6 +243,56 @@ main h2::before {
 }
 
 /* Experience and projects */
+
+/* Experience as `git log --graph --oneline`: a commit marker per role, with the graph line
+   running down the left between them. */
+.git-log {
+  gap: 1.75rem;
+}
+
+.commit {
+  position: relative;
+  padding-left: 2rem;
+}
+
+.commit::before {
+  content: '*';
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1rem;
+  text-align: center;
+  font-size: 1.1rem;
+  line-height: 1.5rem;
+  font-weight: 700;
+  color: var(--phosphor-bright);
+  text-shadow: var(--glow-strong), var(--ghost);
+}
+
+/* The graph line, from below this commit's marker to the next one. */
+.commit:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  left: calc(0.5rem - 1px);
+  top: 1.5rem;
+  bottom: -1.75rem;
+  border-left: 2px solid var(--phosphor-faint);
+}
+
+.commit-id {
+  margin: 0 0 0.15rem;
+  font-size: 0.8rem;
+  line-height: 1.5rem;
+  color: var(--phosphor-dim);
+}
+
+.commit-hash {
+  color: var(--accent);
+}
+
+.commit-ref {
+  color: var(--phosphor-bright);
+}
 
 .list {
   list-style: none;
@@ -561,5 +645,9 @@ main h2::before {
 
   .item-head .sep {
     display: none;
+  }
+
+  main section.frame {
+    --frame-pad: 1rem;
   }
 }
