@@ -9,6 +9,33 @@
 
 .hero {
   margin-bottom: 4.5rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: 2.5rem;
+}
+
+/* Portrait: a 192×192 round 1-bit dithered photo used as a mask over the phosphor color,
+   so it follows the theme. It's shown at its own size (one dot per pixel) everywhere, since
+   scaling a dither pattern makes it shimmer. The outer box carries the glow, since a mask would cut off a filter on the
+   same element. */
+.portrait {
+  filter: drop-shadow(0 0 3px rgba(var(--glow-rgb), 0.55));
+}
+.portrait-image {
+  width: 192px;
+  height: 192px;
+  background-color: var(--phosphor-bright);
+  mask-image: var(--portrait);
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  image-rendering: pixelated;
+}
+:root[data-theme='light'] .portrait {
+  filter: none;
+}
+:root[data-theme='light'] .portrait-image {
+  mask-image: var(--portrait-light);
 }
 
 .eyebrow {
@@ -457,6 +484,11 @@ main h2::before {
 
 /* Phones: no status bar, so the page doesn't need room for it either. */
 @media (max-width: 640px) {
+  /* Portrait above the name. */
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
 
   .status-bar {
     display: none;
