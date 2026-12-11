@@ -8,6 +8,7 @@ import {
   siPython,
   siTypescript,
 } from 'simple-icons'
+import cwparkDevThumb from './assets/projects/cwpark-dev.webp'
 import { deviconCsharp, deviconLinkedin } from './devicon'
 import type { Certification, Job, Language, Link, Profile, Project, School } from './types'
 
@@ -148,7 +149,8 @@ export const projects: Project[] = [
     name: 'cwpark.dev',
     description:
       'This site: A React SPA styled like a vintage CRT terminal, with selectable phosphor color themes, a status bar with keyboard navigation, and a power-on flicker. Hosted on AWS S3 behind CloudFront.',
-    tech: ['React', 'React', 'TypeScript', 'Vite', 'CSS', 'AWS S3', 'CloudFront', 'PowerShell'],
+    tech: ['React', 'TypeScript', 'Vite', 'CSS', 'AWS S3', 'CloudFront', 'PowerShell'],
     href: 'https://github.com/mfortyfive/cwparkdev',
+    thumbnail: cwparkDevThumb,
   },
 ]

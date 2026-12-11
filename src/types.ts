@@ -39,6 +39,9 @@ export type Project = {
   description: string
   tech: string[]
   href: string
+  // Optional screenshot, shown as a theme-tinted thumbnail. Use a grayscale
+  // image: white becomes the theme color.
+  thumbnail?: string
 }
 
 export type ThemeId = 'amber' | 'green' | 'gray' | 'light'

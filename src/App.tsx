@@ -33,9 +33,9 @@ function App() {
           <About paragraphs={about} />
           <Skills languages={languages} others={otherSkills} />
           <Experience jobs={experience} />
+          <Projects projects={projects} />
           <Education schools={education} />
           <Certifications certifications={certifications} />
-          <Projects projects={projects} />
           <Contact linkedin={linkedin} />
         </main>
       </div>

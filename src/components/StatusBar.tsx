@@ -7,9 +7,9 @@ const sections = [
   { key: '1', id: 'about', label: 'About' },
   { key: '2', id: 'skills', label: 'Skills' },
   { key: '3', id: 'experience', label: 'Experience' },
-  { key: '4', id: 'education', label: 'Education' },
-  { key: '5', id: 'certifications', label: 'Certifications' },
-  { key: '6', id: 'projects', label: 'Projects' },
+  { key: '4', id: 'projects', label: 'Projects' },
+  { key: '5', id: 'education', label: 'Education' },
+  { key: '6', id: 'certifications', label: 'Certifications' },
   { key: '7', id: 'contact', label: 'Contact' },
 ]
 
