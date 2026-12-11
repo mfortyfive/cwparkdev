@@ -1,8 +1,7 @@
 import type { Link, Profile } from '../types'
-import type { CSSProperties } from 'react'
-import portrait from '../assets/portrait.png'
-import portraitLight from '../assets/portrait-light.png'
+import { useEffect, useRef, useState } from 'react'
 import { Logo } from './Logo'
+import { SiteMark } from './SiteMark'
 
 type HeroProps = Readonly<{
   profile: Profile
@@ -13,47 +12,70 @@ function isExternal(href: string) {
   return href.startsWith('http')
 }
 
-const portraitMasks = {
-  '--portrait': `url(${portrait})`,
-  '--portrait-light': `url(${portraitLight})`,
-} as CSSProperties
+// True once the name has scrolled up under the compact bar.
+function useNameScrolledPast() {
+  const nameRef = useRef<HTMLHeadingElement>(null)
+  const [scrolledPast, setScrolledPast] = useState(false)
+
+  useEffect(() => {
+    const name = nameRef.current
+    if (!name) return
+    const observer = new IntersectionObserver(
+      ([entry]) => setScrolledPast(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      { rootMargin: '-64px 0px 0px 0px' },
+    )
+    observer.observe(name)
+    return () => observer.disconnect()
+  }, [])
+
+  return { nameRef, scrolledPast }
+}
+
+function scrollToTop() {
+  window.scrollTo({ top: 0 })
+}
 
 export function Hero({ profile, links }: HeroProps) {
+  const { nameRef, scrolledPast } = useNameScrolledPast()
+
   return (
-    <header className="hero">
-      {/* The dithered portrait is used as a mask, so it takes the current theme's color.
-          The light theme draws dark dots on white, so it uses an inverted copy. */}
-      <div className="portrait">
-        <div
-          className="portrait-image"
-          role="img"
-          aria-label={`Portrait of ${profile.name}`}
-          style={portraitMasks}
-        />
+    <>
+      {/* Compact header: slides in at the top of the window once the name scrolls away. */}
+      <div className="mini-bar" data-visible={scrolledPast}>
+        <button type="button" className="mini-bar-inner" onClick={scrollToTop} aria-label="Back to top">
+          <span className="mini-name" aria-hidden="true">
+            <SiteMark className="site-mark-inline" />
+            {profile.name}
+            <span className="cursor" />
+          </span>
+        </button>
       </div>
-      <div className="hero-text">
-        <p className="eyebrow">
-          {profile.role} {'//'} {profile.location}
-        </p>
-        <h1>
-          {profile.name}
-          <span className="cursor" aria-hidden="true" />
-        </h1>
-        <p className="intro">{profile.intro}</p>
-        <nav className="links" aria-label="Profiles">
-          {links.map((link) => (
-            <a
-              key={link.label}
-              href={link.href}
-              aria-label={link.label}
-              title={link.label}
-              {...(isExternal(link.href) && { target: '_blank', rel: 'noreferrer' })}
-            >
-              <Logo className="link-icon" icon={link.icon} devicon={link.devicon} />
-            </a>
-          ))}
-        </nav>
-      </div>
-    </header>
+      <header className="hero">
+        <div className="hero-text">
+          <p className="eyebrow">
+            {profile.role} {'//'} {profile.location}
+          </p>
+          <h1 ref={nameRef}>
+          <SiteMark className="site-mark-inline" />
+            {profile.name}
+            <span className="cursor" aria-hidden="true" />
+          </h1>
+          <p className="intro">{profile.intro}</p>
+          <nav className="links" aria-label="Profiles">
+            {links.map((link) => (
+              <a
+                key={link.label}
+                href={link.href}
+                aria-label={link.label}
+                title={link.label}
+                {...(isExternal(link.href) && { target: '_blank', rel: 'noreferrer' })}
+              >
+                <Logo className="link-icon" icon={link.icon} devicon={link.devicon} />
+              </a>
+            ))}
+          </nav>
+        </div>
+      </header>
+    </>
   )
 }

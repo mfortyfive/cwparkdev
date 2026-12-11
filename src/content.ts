@@ -29,7 +29,7 @@ export const links: Link[] = [
 ]
 
 export const about = [
-  'I build and maintain full-stack web applications, most recently at eLogic Genesis, where I worked across a React and TypeScript frontend and a C#, EF Core and SQL backend in a CI/CD environment. I enjoy modernizing codebases: migrating to newer frameworks, converting legacy class components to typed functional ones, and leaving code easier to maintain than I found it.',
+  'I build and maintain full-stack web applications, working across React and TypeScript frontends and C#, EF Core and SQL backends, with CI/CD pipelines carrying changes to production. I enjoy modernizing codebases: migrating to newer frameworks, converting legacy class components to typed functional ones, and leaving code easier to maintain than I found it.',
   'I came to software by way of graphic design and IT, spending years designing print and brand materials and running the network, devices and systems for a K–8 school. I hold a B.S. in Chemistry and an M.S. in Software Engineering, am an AWS Certified Solutions Architect, and speak English and Korean.',
 ]
 
@@ -81,6 +81,12 @@ export const otherSkills = [
 
 export const experience: Job[] = [
   {
+    company: 'The Learning Castle, Inc.',
+    role: 'Curriculum Developer',
+    period: '2025 — Present',
+    skills: ['Claude', 'Trello', 'Illustrator', 'Photoshop', 'InDesign'],
+  },
+  {
     company: 'eLogic Genesis (powered by CAMP)',
     role: 'Full Stack Developer',
     period: '2022 — 2025',
@@ -122,7 +128,7 @@ export const education: School[] = [
   {
     school: 'Western Governors University',
     degree: 'M.S. Computer Software Engineering',
-    period: '2006 — 2007',
+    period: '2026 — 2027',
   },
   {
     school: 'University of Minnesota–Twin Cities',

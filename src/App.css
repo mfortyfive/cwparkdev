@@ -9,33 +9,88 @@
 
 .hero {
   margin-bottom: 4.5rem;
-  display: grid;
-  grid-template-columns: auto 1fr;
-  align-items: center;
-  gap: 2.5rem;
 }
 
-/* Portrait: a 192×192 round 1-bit dithered photo used as a mask over the phosphor color,
-   so it follows the theme. It's shown at its own size (one dot per pixel) everywhere, since
-   scaling a dither pattern makes it shimmer. The outer box carries the glow, since a mask would cut off a filter on the
-   same element. */
-.portrait {
-  filter: drop-shadow(0 0 3px rgba(var(--glow-rgb), 0.55));
+/* Site mark: the favicon's // tile, drawn in the theme's colors with the phosphor glow.
+   It sits in line before the name, as tall as the name's capital letters. */
+.site-mark {
+  display: inline-block;
+  /* Same color and glow as the name: --glow-strong's two text shadows, as drop shadows. */
+  filter: drop-shadow(0 0 2px rgb(var(--glow-bright-rgb) / 0.7))
+    drop-shadow(0 0 14px rgb(var(--glow-rgb) / 0.5));
 }
-.portrait-image {
-  width: 192px;
-  height: 192px;
-  background-color: var(--phosphor-bright);
-  mask-image: var(--portrait);
-  mask-size: 100% 100%;
-  mask-repeat: no-repeat;
-  image-rendering: pixelated;
+.site-mark-tile {
+  fill: var(--phosphor-bright);
 }
-:root[data-theme='light'] .portrait {
+.site-mark-slashes {
+  stroke: var(--bg);
+}
+.site-mark-inline {
+  width: 0.5625em;
+  height: 0.5625em;
+  margin-right: 0.35em;
+  vertical-align: baseline;
+}
+:root[data-theme='light'] .site-mark {
   filter: none;
 }
-:root[data-theme='light'] .portrait-image {
-  mask-image: var(--portrait-light);
+
+/* Compact header: the site mark and name, pinned to the top once the big header scrolls
+   away. */
+.mini-bar {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 5;
+  background: var(--bg);
+  border-bottom: 1px dashed var(--border);
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease,
+    visibility 0s linear 0.25s;
+}
+.mini-bar[data-visible='true'] {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    transform 0.25s ease,
+    opacity 0.25s ease;
+}
+.mini-bar-inner {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 57.5rem;
+  margin: 0 auto;
+  padding: 0.5rem 1.5rem;
+  width: 100%;
+  box-sizing: border-box;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.mini-name {
+  font-family: var(--display);
+  font-size: 2rem;
+  line-height: 1;
+  color: var(--phosphor-bright);
+  text-shadow: var(--glow-strong);
+}
+.mini-bar-inner:focus-visible {
+  outline: 1px solid var(--phosphor);
+  outline-offset: -3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mini-bar,
+  .mini-bar[data-visible='true'] {
+    transition: none;
+  }
 }
 
 .eyebrow {
@@ -122,7 +177,8 @@
 /* Sections */
 
 main section {
-  scroll-margin-top: 1.5rem;
+  /* Clears the compact bar at the top when jumping to a section. */
+  scroll-margin-top: 5rem;
   padding-top: 2.5rem;
   margin-top: 2.5rem;
   border-top: 1px dashed var(--border);
@@ -484,11 +540,6 @@ main h2::before {
 
 /* Phones: no status bar, so the page doesn't need room for it either. */
 @media (max-width: 640px) {
-  /* Portrait above the name. */
-  .hero {
-    grid-template-columns: 1fr;
-    gap: 1.75rem;
-  }
 
   .status-bar {
     display: none;
