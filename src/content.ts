@@ -10,7 +10,23 @@ import {
 } from 'simple-icons'
 import cwparkDevThumb from './assets/projects/cwpark-dev.webp'
 import { deviconCsharp, deviconLinkedin } from './devicon'
-import type { Certification, Job, Language, Link, Profile, Project, School } from './types'
+import {
+  antiqueVase,
+  barbell,
+  camera,
+  chessKnight,
+  cookingPot,
+  hiking,
+  legoBrick,
+  paddleboarding,
+  polishedStones,
+  printer3d,
+  rubiksCube,
+  skiing,
+  tent,
+  travel,
+} from './hobbyIcons'
+import type { Certification, Hobby, Job, Language, Link, Profile, Project, School } from './types'
 
 export const profile: Profile = {
   name: 'Chan Park',
@@ -142,6 +158,23 @@ export const certifications: Certification[] = [
   { name: 'AWS Certified Solutions Architect', issuer: 'Amazon Web Services', year: '2026' },
   { name: 'Full Stack Web Development', issuer: 'Sabio Enterprises, Inc.', year: '2021' },
   { name: 'CCENT', issuer: 'Cisco', year: '2012' },
+]
+
+export const extracurricular: Hobby[] = [
+  { name: 'Photography', icon: camera },
+  { name: 'Chess', icon: chessKnight },
+  { name: "Rubik's Cube", icon: rubiksCube },
+  { name: 'Skiing', icon: skiing },
+  { name: 'Hiking', icon: hiking },
+  { name: 'Travel', icon: travel },
+  { name: 'Paddleboarding', icon: paddleboarding },
+  { name: 'Antiques', icon: antiqueVase },
+  { name: 'Tumbling', icon: polishedStones },
+  { name: 'Legos', icon: legoBrick },
+  { name: '3D Printing', icon: printer3d },
+  { name: 'Camping', icon: tent },
+  { name: 'Gym', icon: barbell },
+  { name: 'Cooking', icon: cookingPot },
 ]
 
 export const projects: Project[] = [

@@ -39,6 +39,21 @@
 }
 
 /* White phosphor: light gray text on black. */
+/* Arcade (id 'ega'): the bright cyan (#55FFFF) of the 16-color IBM EGA palette. */
+:root[data-theme='ega'],
+[data-theme='ega'] {
+  --phosphor: #55ffff;
+  --phosphor-bright: #ccffff;
+  --phosphor-dim: #3cc4c4;
+  --phosphor-faint: #1a6b6b;
+  --muted: #2ea3a3;
+  --bg: #020a0a;
+  --bg-center: #061919;
+  --border: #0e3535;
+  --glow-rgb: 85 255 255;
+  --glow-bright-rgb: 204 255 255;
+}
+
 :root[data-theme='gray'],
 [data-theme='gray'] {
   --phosphor: #e0e0e0;

@@ -34,6 +34,11 @@ export type School = { school: string; degree: string; period: string; details?:
 // `issuer` and `year` are optional; leave either out if you'd rather not show it.
 export type Certification = { name: string; issuer?: string; year?: string }
 
+// An Extracurricular tile: a hobby or interest and its icon. `paths` are filled;
+// `strokes` are drawn as round-capped lines.
+export type HobbyIcon = { viewBox: string; paths: string[]; strokes?: string[]; strokeWidth?: number }
+export type Hobby = { name: string; icon: HobbyIcon }
+
 export type Project = {
   name: string
   description: string
@@ -44,7 +49,7 @@ export type Project = {
   thumbnail?: string
 }
 
-export type ThemeId = 'amber' | 'green' | 'gray' | 'light'
+export type ThemeId = 'amber' | 'green' | 'ega' | 'gray' | 'light'
 
 export type Theme = { id: ThemeId; label: string }
 

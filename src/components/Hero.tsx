@@ -21,7 +21,13 @@ function useNameScrolledPast() {
     const name = nameRef.current
     if (!name) return
     const observer = new IntersectionObserver(
-      ([entry]) => setScrolledPast(!entry.isIntersecting && entry.boundingClientRect.top < 0),
+      // Past once the name's bottom edge has gone above the observed area's top (64px down).
+      // Checking the bottom, not the top, matters on phones, where the name is shorter than
+      // that 64px band: its top is still on screen at the moment it stops intersecting.
+      ([entry]) =>
+        setScrolledPast(
+          !entry.isIntersecting && entry.boundingClientRect.bottom <= (entry.rootBounds?.top ?? 64) + 1,
+        ),
       { rootMargin: '-64px 0px 0px 0px' },
     )
     observer.observe(name)

@@ -11,9 +11,9 @@ It's a single page styled like a vintage CRT terminal: phosphor text with a soft
 - **Experience:** each role with its company, years and the skills it used.
 - **Education** and **Certifications**.
 - **Projects.**
-- **Contact:** through LinkedIn. No email address is published.
+- **Contact:** how to reach me (through LinkedIn; no email address is published), plus GitHub and LinkedIn links with their addresses.
 
-A DOS-style status bar along the bottom of the window shows the section you're in and how far down the page you are. Press **1–7** to jump to a section, or **T** to open a theme dialog with amber, green, gray and light themes. The chosen theme is remembered. The status bar is hidden on phones.
+A DOS-style status bar along the bottom of the window shows the section you're in and how far down the page you are. Press **1–8** to jump to a section, or **T** to open a theme dialog with five themes: Terminal (amber), Mainframe (green), Arcade (cyan), Console (gray) and Dot Matrix (light). The chosen theme is remembered. On phones the status bar shows just the theme button and the copyright.
 
 ## Built with
 

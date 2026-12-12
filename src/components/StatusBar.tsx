@@ -11,6 +11,7 @@ const sections = [
   { key: '5', id: 'education', label: 'Education' },
   { key: '6', id: 'certifications', label: 'Certifications' },
   { key: '7', id: 'contact', label: 'Contact' },
+  { key: '8', id: 'extracurricular', label: 'Extracurricular' },
 ]
 
 const year = new Date().getFullYear()
@@ -119,12 +120,12 @@ export function StatusBar({ owner }: Readonly<{ owner: string }>) {
             aria-haspopup="dialog"
             aria-label={`Theme: ${themeLabel}. Choose a color theme`}
           >
-            <kbd>T</kbd> Theme
+            <kbd className="status-key">T</kbd> Theme
           </button>
-          <span className="status-divider" aria-hidden="true">
+          <span className="status-divider status-position" aria-hidden="true">
             │
           </span>
-          <span aria-hidden="true">
+          <span className="status-position" aria-hidden="true">
             Ln {line}/{total} {String(percent).padStart(3, ' ')}%
           </span>
           <span className="status-divider" aria-hidden="true">
@@ -135,7 +136,6 @@ export function StatusBar({ owner }: Readonly<{ owner: string }>) {
           </span>
         </div>
       </footer>
-      {/* Outside the footer, so it still renders when the footer is hidden on phones. */}
       <ThemeDialog open={themeOpen} current={theme} onChoose={chooseTheme} onClose={closeTheme} />
     </>
   )

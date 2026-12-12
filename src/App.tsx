@@ -3,6 +3,7 @@ import { Certifications } from './components/Certifications'
 import { Contact } from './components/Contact'
 import { Education } from './components/Education'
 import { Experience } from './components/Experience'
+import { Extracurricular } from './components/Extracurricular'
 import { Hero } from './components/Hero'
 import { Projects } from './components/Projects'
 import { Skills } from './components/Skills'
@@ -13,6 +14,7 @@ import {
   certifications,
   education,
   experience,
+  extracurricular,
   languages,
   linkedin,
   links,
@@ -36,7 +38,8 @@ function App() {
           <Projects projects={projects} />
           <Education schools={education} />
           <Certifications certifications={certifications} />
-          <Contact linkedin={linkedin} />
+          <Contact linkedin={linkedin} links={links} />
+          <Extracurricular hobbies={extracurricular} />
         </main>
       </div>
       <StatusBar owner={profile.name} />

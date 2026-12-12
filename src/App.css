@@ -41,8 +41,11 @@
   position: fixed;
   inset: 0 0 auto;
   z-index: 5;
-  background: var(--bg);
-  border-bottom: 1px dashed var(--border);
+  /* Reverse video, like the status bar: dark text on the theme color. */
+  background: var(--phosphor);
+  color: var(--bg);
+  text-shadow: none;
+  box-shadow: var(--bar-glow);
   transform: translateY(-100%);
   opacity: 0;
   visibility: hidden;
@@ -79,12 +82,29 @@
   font-family: var(--display);
   font-size: 2rem;
   line-height: 1;
-  color: var(--phosphor-bright);
-  text-shadow: var(--glow-strong);
+  color: var(--bg);
+}
+/* On the solid bar the mark, cursor and focus ring flip too: dark tile, theme-colored slashes. */
+.mini-bar .site-mark {
+  filter: none;
+}
+.mini-bar .site-mark-tile {
+  fill: var(--bg);
+}
+.mini-bar .site-mark-slashes {
+  stroke: var(--phosphor);
+}
+.mini-bar .cursor {
+  background: var(--bg);
+  box-shadow: none;
 }
 .mini-bar-inner:focus-visible {
-  outline: 1px solid var(--phosphor);
+  outline: 1px solid var(--bg);
   outline-offset: -3px;
+}
+/* The light theme's status bar uses a top hairline as its edge; the top bar wants it below. */
+:root[data-theme='light'] .mini-bar {
+  box-shadow: 0 1px 0 var(--border);
 }
 @media (prefers-reduced-motion: reduce) {
   .mini-bar,
@@ -172,6 +192,41 @@
 
 .links a:hover .link-icon {
   filter: var(--logo-glow-hover);
+}
+
+/* Contact: profile links as logo, name and full address. */
+.profile-list {
+  list-style: none;
+  margin: 1.25rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.profile-list a {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.25rem 0.85rem;
+  color: var(--phosphor);
+}
+
+.profile-list a:hover {
+  color: var(--phosphor-bright);
+}
+
+.profile-list a:hover .link-icon {
+  filter: var(--logo-glow-hover);
+}
+
+.profile-name {
+  min-width: 5.5rem;
+  color: var(--text-h);
+}
+
+.profile-url {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 /* Sections */
@@ -670,7 +725,7 @@ main h2.frame-title span::after {
   color: var(--muted);
 }
 
-/* Phones: no status bar, so the page doesn't need room for it either. */
+/* Phones: the status bar keeps only the theme button and the copyright, spread to either end. */
 @media (max-width: 640px) {
   .project {
     grid-template-columns: 1fr;
@@ -678,12 +733,20 @@ main h2.frame-title span::after {
   }
 
 
-  .status-bar {
+  .status-nav,
+  .status-position,
+  .status-divider,
+  .status-key {
     display: none;
   }
 
-  .page {
-    padding-bottom: 3rem;
+  .status-info {
+    flex: 1;
+    justify-content: space-between;
+  }
+
+  .status-theme {
+    margin-left: -0.4rem;
   }
 
   /* Role, company and dates each get their own line. */
