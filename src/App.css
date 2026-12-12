@@ -229,6 +229,65 @@
   text-underline-offset: 0.2em;
 }
 
+/* Footer: QR code for opening the site on a phone */
+.site-footer {
+  display: flex;
+  justify-content: center;
+  margin-top: 3rem;
+}
+
+.mobile-qr {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.mobile-qr svg {
+  display: block;
+  border-radius: 4px;
+  box-shadow: 0 0 10px rgb(var(--glow-rgb) / 0.35);
+}
+
+/* Dark themes: dark modules on a bright phosphor tile, which phone cameras read best */
+.mobile-qr-light {
+  fill: var(--phosphor-bright);
+}
+
+.mobile-qr-dark {
+  fill: var(--bg);
+}
+
+.mobile-qr-slashes {
+  stroke: var(--phosphor-bright);
+}
+
+:root[data-theme='light'] .mobile-qr-light {
+  fill: var(--bg);
+}
+
+:root[data-theme='light'] .mobile-qr-dark {
+  fill: var(--phosphor-bright);
+}
+
+:root[data-theme='light'] .mobile-qr-slashes {
+  stroke: var(--bg);
+}
+
+:root[data-theme='light'] .mobile-qr svg {
+  box-shadow: 0 0 0 1px var(--border);
+}
+
+/* No QR code on phones and tablets: they're already on a mobile device */
+@media (max-width: 640px), (hover: none) and (pointer: coarse) {
+  .site-footer {
+    display: none;
+  }
+}
+
 /* Sections */
 
 /* Each section sits in a DOS-style double-line frame with its title set into the top
