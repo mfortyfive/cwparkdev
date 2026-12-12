@@ -35,7 +35,7 @@ export function MobileQr() {
             </g>
           </svg>
         </svg>
-        <figcaption>Scan to try it on your phone</figcaption>
+        <figcaption>Mobile View</figcaption>
       </figure>
     </footer>
   )
